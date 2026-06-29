@@ -336,6 +336,13 @@ document.addEventListener('DOMContentLoaded', () => {
         // Render page
         appView.innerHTML = views[pageId];
 
+        // Toggle intro-mode so #app-view has no padding on intro screen
+        if (pageId === 'intro') {
+            appView.classList.add('intro-mode');
+        } else {
+            appView.classList.remove('intro-mode');
+        }
+
         // Update nav active states
         navButtons.forEach(btn => {
             if (btn.getAttribute('data-page') === pageId) {
@@ -387,10 +394,13 @@ document.addEventListener('DOMContentLoaded', () => {
             beginBtn.addEventListener('click', () => {
                 const screen = document.getElementById('intro-screen');
                 if (screen) {
-                    screen.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    screen.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
                     screen.style.opacity = '0';
-                    screen.style.transform = 'scale(1.05)';
-                    setTimeout(() => navigateTo('sanctuary'), 850);
+                    screen.style.transform = 'scale(1.03)';
+                    setTimeout(() => {
+                        appView.classList.remove('intro-mode');
+                        navigateTo('sanctuary');
+                    }, 750);
                 } else {
                     navigateTo('sanctuary');
                 }

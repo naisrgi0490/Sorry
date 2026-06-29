@@ -214,6 +214,12 @@ body {
     align-items: center;
 }
 
+/* When showing intro, remove padding so intro fills viewport */
+#app-view.intro-mode {
+    padding: 0;
+    align-items: stretch;
+}
+
 /* --- Glassmorphic Card Base --- */
 .glass-card {
     background: var(--glass-bg);
@@ -1459,17 +1465,22 @@ body {
 }
 
 .intro-screen {
-    position: fixed;
-    inset: 0;
-    z-index: 300;
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: radial-gradient(ellipse at 25% 40%, hsl(330, 100%, 96%) 0%, transparent 55%),
-                radial-gradient(ellipse at 75% 60%, hsl(210, 100%, 95%) 0%, transparent 55%),
-                linear-gradient(135deg, #fff0f5 0%, #e8f4fd 100%);
+    background: radial-gradient(ellipse at 20% 30%, hsl(335, 90%, 90%) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, hsl(210, 80%, 88%) 0%, transparent 50%),
+                linear-gradient(135deg, #ffd6e7 0%, #c9e8ff 100%);
     overflow: hidden;
-    animation: introFadeUp 0.6s ease forwards;
+    animation: introFadeIn 0.5s ease forwards;
+}
+
+@keyframes introFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
 }
 
 .intro-particles {
@@ -1496,7 +1507,8 @@ body {
     text-align: center;
     padding: 2rem;
     max-width: 520px;
-    animation: introFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+    opacity: 1;
+    animation: introFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .intro-icon-wrapper {
@@ -1582,7 +1594,6 @@ body {
     color: var(--text-dark);
     margin-bottom: 2.2rem;
     box-shadow: 0 4px 16px rgba(255, 141, 161, 0.12);
-    animation: introFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
 }
 
 .intro-tip i {
@@ -1609,8 +1620,7 @@ body {
     align-items: center;
     gap: 0.7rem;
     letter-spacing: 0.01em;
-    animation: introFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both,
-               pulseGlow 2.5s ease-in-out 1.5s infinite;
+    animation: pulseGlow 2s ease-in-out infinite;
     margin-bottom: 1.2rem;
 }
 
@@ -1640,7 +1650,6 @@ body {
     font-style: italic;
     font-family: var(--font-heading);
     opacity: 0.8;
-    animation: introFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
 }
 
 @media (max-width: 480px) {
