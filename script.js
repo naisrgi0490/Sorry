@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </div>
             </div>
-        `,,StartLine:84,TargetContent:
+        `,
         letters: `
             <div class="personal-letter-container glass-card">
                 <div class="letter-seal-top"><i class="fa-solid fa-envelope-open-text"></i></div>
