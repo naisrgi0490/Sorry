@@ -1,0 +1,1657 @@
+/* ==========================================================================
+   Serenade — Romantic Apology Theme Stylesheet
+   ========================================================================== */
+
+/* --- Design Tokens --- */
+:root {
+    --bg-pink: hsl(340, 100%, 98%);
+    --bg-blue: hsl(208, 100%, 97%);
+    --accent-pink: hsl(345, 100%, 75%);
+    --accent-pink-hover: hsl(345, 100%, 68%);
+    --accent-blue: hsl(199, 65%, 73%);
+    --accent-blue-hover: hsl(199, 65%, 65%);
+    --text-dark: #4a4e69;
+    --text-light: #9a8c98;
+    --glass-bg: rgba(255, 255, 255, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-shadow: 0 8px 32px 0 rgba(255, 141, 161, 0.15);
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Outfit', sans-serif;
+    --font-cursive: 'Sacramento', cursive;
+}
+
+/* --- Base Setup --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    background: radial-gradient(circle at 20% 30%, var(--bg-pink) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, var(--bg-blue) 0%, transparent 50%),
+                linear-gradient(135deg, #ffeef2 0%, #e6f0fa 100%);
+    background-size: 200% 200%;
+    animation: slowGlow 20s ease infinite;
+}
+
+/* --- Animations --- */
+@keyframes slowGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    14% { transform: scale(1.08); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.08); }
+    70% { transform: scale(1); }
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(110vh) translateX(0) scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-10vh) translateX(50px) scale(1) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(255, 141, 161, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 141, 161, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 141, 161, 0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* --- Floating Ambient Decor --- */
+.ambient-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    opacity: 0.45;
+    animation: floatUp 15s linear infinite;
+    pointer-events: none;
+    user-select: none;
+}
+
+.ambient-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(circle, rgba(255,141,161,0.05) 0%, transparent 60%);
+}
+
+/* --- Navbar Styling --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.2rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    z-index: 100;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    opacity: 0;
+    transform: translateY(-50px);
+    pointer-events: none;
+}
+
+.navbar.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.navbar .logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-pink);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-btn {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    background: transparent;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.nav-btn i {
+    color: var(--accent-pink);
+    transition: transform 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--accent-pink);
+    box-shadow: 0 4px 12px rgba(255, 141, 161, 0.1);
+}
+
+.nav-btn:hover i {
+    transform: scale(1.2);
+}
+
+.nav-btn.active {
+    background: var(--accent-pink);
+    color: white;
+}
+
+.nav-btn.active i {
+    color: white;
+}
+
+/* --- Layout --- */
+#app-view {
+    position: relative;
+    z-index: 5;
+    padding: 100px 1.5rem 80px 1.5rem;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Glassmorphic Card Base --- */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px) saturate(120%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 24px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==========================================================================
+   Page 1: The Sanctuary (Apology Cover)
+   ========================================================================== */
+.sanctuary-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 650px;
+}
+
+.apology-heart {
+    font-size: 5rem;
+    color: var(--accent-pink);
+    margin-bottom: 1.5rem;
+    animation: heartbeat 1.5s infinite, float 4s ease-in-out infinite;
+    text-shadow: 0 0 20px rgba(255, 141, 161, 0.4);
+}
+
+.sanctuary-container h1 {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.sanctuary-container p {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    color: var(--text-dark);
+}
+
+.serif-quote {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--accent-pink);
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.btn-primary {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, var(--accent-pink) 0%, #ff708d 100%);
+    border: none;
+    padding: 0.9rem 2.2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(255, 141, 161, 0.3);
+    animation: pulseGlow 2s infinite;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(255, 141, 161, 0.45);
+    background: linear-gradient(135deg, #ff708d 0%, #ff5275 100%);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Page 2: Memory Lane (Timeline)
+   ========================================================================== */
+.timeline-container {
+    max-width: 800px;
+    width: 100%;
+    position: relative;
+    padding: 2rem 0;
+    margin-top: 1rem;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--accent-pink) 0%, var(--accent-blue) 100%);
+    border-radius: 3px;
+}
+
+.timeline-item {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 30px;
+    position: relative;
+    width: 50%;
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timeline-item:nth-child(even) {
+    align-self: flex-end;
+    justify-content: flex-start;
+    padding-left: 30px;
+    padding-right: 0;
+    left: 50%;
+    transform: translateX(30px);
+}
+
+.timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0) !important;
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 25px;
+    right: -10px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border: 4px solid var(--accent-pink);
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 0 0 10px rgba(255, 141, 161, 0.4);
+    transition: transform 0.3s ease;
+}
+
+.timeline-item:nth-child(even) .timeline-dot {
+    left: -10px;
+    right: auto;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 10px rgba(142, 202, 230, 0.4);
+}
+
+.timeline-item:hover .timeline-dot {
+    transform: scale(1.3);
+}
+
+.timeline-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-card:hover {
+    transform: translateY(-5px) rotate(1deg);
+    box-shadow: var(--glass-shadow);
+}
+
+.timeline-item:nth-child(even) .timeline-card:hover {
+    transform: translateY(-5px) rotate(-1deg);
+}
+
+.timeline-date {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-pink);
+    margin-bottom: 0.5rem;
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    background: rgba(255, 141, 161, 0.1);
+    border-radius: 12px;
+}
+
+.timeline-item:nth-child(even) .timeline-date {
+    color: var(--accent-blue);
+    background: rgba(142, 202, 230, 0.15);
+}
+
+.timeline-title {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.timeline-description {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-dark);
+}
+
+.timeline-photo {
+    width: 100%;
+    height: 150px;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 0.8rem;
+    border: 1px solid rgba(255,255,255,0.5);
+    background-color: rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-light);
+    font-size: 2rem;
+}
+
+/* ==========================================================================
+   Page 3: The Letterbox
+   ========================================================================== */
+.letterbox-container {
+    width: 100%;
+    max-width: 900px;
+}
+
+.letterbox-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.letterbox-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2.3rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.envelope-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    justify-content: center;
+}
+
+.envelope-wrapper {
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 160px;
+    background: #fff;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    transition: transform 0.5s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.envelope:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+/* Flap of the envelope */
+.envelope::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 110px solid transparent; /* default fallback, recalculates dynamically */
+    border-right: 110px solid transparent;
+    border-top: 80px solid var(--accent-pink);
+    border-bottom: 0;
+    transform-origin: top;
+    transition: transform 0.4s ease 0.2s;
+    z-index: 3;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.05));
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
+/* To match grid responsiveness we draw borders using responsive SVGs or pure CSS triangles */
+.envelope-svg-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.envelope-label {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    z-index: 4;
+}
+
+.envelope-seal {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 32px;
+    background: var(--accent-pink);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 0.8rem;
+    z-index: 5;
+    box-shadow: 0 2px 6px rgba(255, 141, 161, 0.4);
+    transition: transform 0.3s ease;
+}
+
+.envelope-wrapper:hover .envelope-seal {
+    transform: translateX(-50%) scale(1.15) rotate(15deg);
+}
+
+/* Letter Modal overlay styling */
+.letter-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(45, 48, 71, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.letter-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.letter-paper {
+    background: #fffdf9; /* Soft cream paper */
+    border-radius: 16px;
+    padding: 3rem;
+    width: 90%;
+    max-width: 550px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+    border: 1px solid #f4ebd9;
+    transform: translateY(30px) scale(0.95);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+    position: relative;
+}
+
+.letter-overlay.visible .letter-paper {
+    transform: translateY(0) scale(1);
+}
+
+.letter-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: rgba(255, 141, 161, 0.1);
+    border: none;
+    color: var(--accent-pink);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.letter-close:hover {
+    background: var(--accent-pink);
+    color: white;
+    transform: rotate(90deg);
+}
+
+.letter-content {
+    font-family: var(--font-cursive);
+    font-size: 2.2rem;
+    line-height: 1.4;
+    color: #3b3a30;
+    text-align: left;
+    white-space: pre-line;
+}
+
+/* ==========================================================================
+   Page 4: The Horizon (Future / Countdown / Jar)
+   ========================================================================== */
+.horizon-container {
+    width: 100%;
+    max-width: 850px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: stretch;
+}
+
+@media (max-width: 768px) {
+    .horizon-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.horizon-box {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2.2rem;
+    box-shadow: var(--glass-shadow);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.horizon-box h3 {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: var(--text-dark);
+    margin-bottom: 1.2rem;
+}
+
+/* Countdown Clock */
+.countdown-clock {
+    display: flex;
+    justify-content: space-evenly;
+    margin: 1.5rem 0;
+}
+
+.time-segment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.time-number {
+    font-family: var(--font-heading);
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: var(--accent-pink);
+    text-shadow: 0 0 10px rgba(255,141,161,0.25);
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    padding: 0.3rem 0.7rem;
+    min-width: 60px;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.time-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.timer-quote {
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: var(--text-light);
+    margin-top: auto;
+    font-size: 0.95rem;
+}
+
+/* Dream Jar styling */
+.jar-wrapper {
+    position: relative;
+    height: 200px;
+    margin: 1rem auto;
+    width: 130px;
+}
+
+/* Styled glass mason jar using CSS */
+.mason-jar {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.25);
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    border-top: none;
+    border-radius: 0 0 35px 35px;
+    box-shadow: inset 0 10px 20px rgba(255,255,255,0.4),
+                0 8px 24px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+/* Lid of jar */
+.jar-lid {
+    position: absolute;
+    bottom: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 18px;
+    background: linear-gradient(90deg, #ddb892 0%, #b08968 100%);
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 2;
+}
+
+.jar-lid::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 68px;
+    height: 8px;
+    background: #b08968;
+    border-radius: 0 0 3px 3px;
+}
+
+/* Jar floating lights */
+.jar-glows {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.jar-star {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffe1a8, 0 0 4px #ffe1a8;
+    animation: floatInJar 4s infinite ease-in-out;
+}
+
+@keyframes floatInJar {
+    0%, 100% { transform: translate(0, 0) scale(0.8); opacity: 0.3; }
+    50% { transform: translate(15px, -30px) scale(1.2); opacity: 0.9; }
+}
+
+.jar-input-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.jar-input {
+    flex-grow: 1;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--glass-border);
+    background: rgba(255,255,255,0.45);
+    border-radius: 20px;
+    outline: none;
+    transition: all 0.3s ease;
+    color: var(--text-dark);
+}
+
+.jar-input::placeholder {
+    color: var(--text-light);
+}
+
+.jar-input:focus {
+    background: rgba(255,255,255,0.8);
+    border-color: var(--accent-pink);
+    box-shadow: 0 0 0 3px rgba(255,141,161,0.15);
+}
+
+.jar-btn {
+    background: var(--accent-blue);
+    border: none;
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.jar-btn:hover {
+    background: var(--accent-blue-hover);
+    transform: scale(1.08);
+}
+
+.jar-dreams-list {
+    margin-top: 1rem;
+    max-height: 100px;
+    overflow-y: auto;
+    text-align: left;
+    padding-right: 0.5rem;
+}
+
+.jar-dream-item {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.6rem;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    margin-bottom: 0.3rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.jar-dream-delete {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 0.75rem;
+    padding: 0.1rem 0.3rem;
+}
+
+.jar-dream-delete:hover {
+    color: var(--accent-pink);
+}
+
+/* ==========================================================================
+   Persistent Music Player UI
+   ========================================================================== */
+.music-player {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    padding: 8px 24px 8px 8px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    z-index: 1000;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease;
+    max-width: 320px;
+    opacity: 0;
+    transform: translateY(30px);
+    pointer-events: none;
+}
+
+.music-player.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.player-disk {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #2d3047;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.player-disk.playing {
+    animation: spin 3s linear infinite;
+}
+
+.disk-center {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg-pink);
+}
+
+.music-note-icon {
+    position: absolute;
+    font-size: 0.8rem;
+    color: var(--accent-pink);
+    opacity: 0.8;
+}
+
+.player-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.track-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+}
+
+.control-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-btn {
+    background: var(--accent-pink);
+    border: none;
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.7rem;
+    box-shadow: 0 2px 6px rgba(255, 141, 161, 0.25);
+    transition: all 0.2s ease;
+}
+
+.player-btn:hover {
+    background: var(--accent-pink-hover);
+    transform: scale(1.1);
+}
+
+/* Audio Visualizer */
+.visualizer {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 14px;
+    width: 25px;
+}
+
+.visualizer .bar {
+    width: 3px;
+    height: 3px;
+    background: var(--accent-pink);
+    border-radius: 1px;
+    transition: height 0.1s ease;
+}
+
+.player-disk.playing ~ .player-controls .visualizer .bar {
+    animation: bounce 0.8s ease infinite alternate;
+}
+
+.player-disk.playing ~ .player-controls .visualizer .bar:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.player-disk.playing ~ .player-controls .visualizer .bar:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.player-disk.playing ~ .player-controls .visualizer .bar:nth-child(4) {
+    animation-delay: 0.1s;
+}
+
+@keyframes bounce {
+    0% { height: 3px; }
+    100% { height: 14px; }
+}
+
+/* Volume Slider */
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.volume-container i {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    transition: color 0.2s ease;
+}
+
+.volume-container:hover i {
+    color: var(--accent-pink);
+}
+
+.volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 0;
+    height: 4px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 2px;
+    outline: none;
+    transition: width 0.3s ease;
+}
+
+.volume-container:hover .volume-slider {
+    width: 50px;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-pink);
+    cursor: pointer;
+}
+
+.volume-slider::-moz-range-thumb {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-pink);
+    cursor: pointer;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 141, 161, 0.2);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 141, 161, 0.4);
+}
+
+/* ==========================================================================
+   Poem View Styling
+   ========================================================================== */
+.poem-card {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2.5rem;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.poem-icon {
+    font-size: 2.5rem;
+    color: var(--accent-pink);
+    margin-bottom: 1rem;
+    animation: float 4s ease-in-out infinite;
+}
+
+.poem-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--accent-pink);
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px rgba(255, 141, 161, 0.2);
+}
+
+.poem-content {
+    font-size: 1.15rem;
+    line-height: 2;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+.poem-content p {
+    margin-bottom: 2rem;
+    font-family: var(--font-heading);
+    font-style: italic;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   Personal Letter View Styling
+   ========================================================================== */
+.personal-letter-container {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 3rem;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: #fffdf9; /* Classic warm parchment */
+    border: 1px solid #f2e6cf;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.letter-seal-top {
+    font-size: 2.2rem;
+    color: var(--accent-pink);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    opacity: 0.8;
+}
+
+.personal-letter {
+    text-align: left;
+    color: #3b3a30;
+}
+
+.letter-salutation {
+    font-family: var(--font-cursive);
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--accent-pink);
+    margin-bottom: 1.5rem;
+}
+
+.letter-paragraph {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    color: #4f4d43;
+}
+
+.letter-poem {
+    margin: 2rem 0;
+    padding: 1.5rem 1rem;
+    background: rgba(255, 141, 161, 0.04);
+    border-top: 1px dashed rgba(255, 141, 161, 0.25);
+    border-bottom: 1px dashed rgba(255, 141, 161, 0.25);
+    text-align: center;
+}
+
+.letter-poem p {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #3b3a30;
+    margin-bottom: 1.5rem;
+}
+
+.letter-poem p:last-child {
+    margin-bottom: 0;
+}
+
+.letter-wish-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--accent-pink);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.letter-wishes {
+    list-style: none;
+    padding-left: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.letter-wishes li {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+    color: #4f4d43;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.letter-wishes li i {
+    color: var(--accent-pink);
+    font-size: 0.85rem;
+}
+
+.letter-signature {
+    font-family: var(--font-cursive);
+    font-size: 2.8rem;
+    text-align: right;
+    color: var(--accent-pink);
+    margin-top: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   Dream Jar Centered Page Layout
+   ========================================================================== */
+.jar-page-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.single-jar-box {
+    max-width: 500px;
+    width: 100%;
+    padding: 3rem 2.5rem;
+}
+
+/* ==========================================================================
+   Bottom Page Navigation Styles
+   ========================================================================== */
+.bottom-nav-container {
+    width: 100%;
+    margin-top: 2rem;
+}
+
+.bottom-nav-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed rgba(255, 141, 161, 0.2);
+}
+
+.nav-btn-bottom {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-pink);
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--glass-border);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 8px rgba(255, 141, 161, 0.05);
+}
+
+.nav-btn-bottom:hover {
+    background: var(--accent-pink);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 141, 161, 0.2);
+}
+
+.nav-btn-bottom:active {
+    transform: translateY(0);
+}
+
+.nav-dots {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 141, 161, 0.25);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-dot.active {
+    background: var(--accent-pink);
+    width: 20px;
+    border-radius: 4px;
+}
+
+.nav-dot:hover:not(.active) {
+    background: rgba(255, 141, 161, 0.6);
+    transform: scale(1.2);
+}
+
+/* ==========================================================================
+   Mobile/Responsive UI Refinements
+   ========================================================================== */
+@media (max-width: 600px) {
+    /* Main container spacing */
+    #app-view {
+        padding: 80px 0.8rem 150px 0.8rem;
+    }
+
+    /* Navbar optimization */
+    .navbar {
+        padding: 0.8rem 1rem;
+    }
+    
+    .navbar .logo {
+        font-size: 1.4rem;
+    }
+    
+    .nav-links {
+        gap: 0.5rem;
+    }
+    
+    .nav-btn {
+        padding: 0.6rem;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        justify-content: center;
+        gap: 0;
+    }
+    
+    .nav-btn span {
+        display: none;
+    }
+
+    /* Music Player widget repositioning */
+    .music-player {
+        left: 50%;
+        bottom: 15px;
+        transform: translateX(-50%) translateY(30px);
+        width: calc(100% - 30px);
+        max-width: 340px;
+        padding: 8px 16px 8px 8px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .music-player.visible {
+        transform: translateX(-50%) translateY(0);
+    }
+    
+    /* Font sizes and padding reductions for cards */
+    .glass-card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 20px;
+    }
+
+    .sanctuary-container h1 {
+        font-size: 2rem;
+    }
+
+    .poem-card {
+        padding: 1.8rem 1.2rem;
+    }
+    
+    .poem-title {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .poem-content {
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .personal-letter-container {
+        padding: 1.8rem 1.2rem;
+    }
+    
+    .letter-salutation {
+        font-size: 2.1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .letter-paragraph {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+    
+    .letter-poem {
+        margin: 1.5rem 0;
+        padding: 1rem 0.5rem;
+    }
+    
+    .letter-poem p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    
+    .letter-signature {
+        font-size: 2.3rem;
+        margin-top: 1.5rem;
+    }
+    
+    .single-jar-box {
+        padding: 2rem 1.2rem;
+    }
+
+    /* Layout stack for general grids */
+    .horizon-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+/* ==========================================================================
+   Intro / Splash Screen — Headphones Page
+   ========================================================================== */
+
+@keyframes introFadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseSlow {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50%       { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes waveRipple {
+    0%   { transform: scale(0.5); opacity: 0.8; }
+    100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes headphonesBob {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50%       { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes shimmerText {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes introParticleFloat {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.7; }
+    100% { transform: translateY(-15vh) rotate(360deg); opacity: 0; }
+}
+
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(ellipse at 25% 40%, hsl(330, 100%, 96%) 0%, transparent 55%),
+                radial-gradient(ellipse at 75% 60%, hsl(210, 100%, 95%) 0%, transparent 55%),
+                linear-gradient(135deg, #fff0f5 0%, #e8f4fd 100%);
+    overflow: hidden;
+    animation: introFadeUp 0.6s ease forwards;
+}
+
+.intro-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.intro-particle {
+    position: absolute;
+    animation: introParticleFloat linear infinite;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+}
+
+.intro-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    max-width: 520px;
+    animation: introFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.intro-icon-wrapper {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.headphones-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 141, 161, 0.25) 0%, transparent 70%);
+    animation: pulseSlow 3s ease-in-out infinite;
+}
+
+.intro-headphones {
+    font-size: 5.5rem;
+    color: var(--accent-pink);
+    animation: headphonesBob 3.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px rgba(255, 141, 161, 0.5));
+    position: relative;
+    z-index: 2;
+}
+
+.sound-waves {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.wave {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 141, 161, 0.4);
+    animation: waveRipple 3s ease-out infinite;
+}
+
+.wave-1 { animation-delay: 0s; }
+.wave-2 { animation-delay: 1s; }
+.wave-3 { animation-delay: 2s; }
+
+.intro-title {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    background: linear-gradient(135deg, #e75480 0%, var(--accent-pink) 40%, var(--accent-blue) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmerText 4s linear infinite;
+    line-height: 1.2;
+}
+
+.intro-subtitle {
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: var(--text-light);
+    margin-bottom: 1.8rem;
+    max-width: 380px;
+    font-family: var(--font-body);
+}
+
+.intro-tip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 141, 161, 0.25);
+    border-radius: 50px;
+    padding: 0.65rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 2.2rem;
+    box-shadow: 0 4px 16px rgba(255, 141, 161, 0.12);
+    animation: introFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+.intro-tip i {
+    font-size: 1.1rem;
+    color: var(--accent-pink);
+    animation: pulseSlow 2s ease-in-out infinite;
+}
+
+.btn-begin {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, hsl(345, 100%, 68%) 0%, hsl(330, 80%, 58%) 50%, hsl(310, 60%, 60%) 100%);
+    background-size: 200% auto;
+    border: none;
+    padding: 1rem 2.8rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 8px 28px rgba(255, 100, 130, 0.35),
+                0 2px 8px rgba(255, 100, 130, 0.2);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    letter-spacing: 0.01em;
+    animation: introFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both,
+               pulseGlow 2.5s ease-in-out 1.5s infinite;
+    margin-bottom: 1.2rem;
+}
+
+.btn-begin i {
+    font-size: 0.95rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-begin:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 16px 40px rgba(255, 100, 130, 0.45),
+                0 4px 12px rgba(255, 100, 130, 0.25);
+    background-position: right center;
+}
+
+.btn-begin:hover i {
+    transform: translateX(3px) scale(1.1);
+}
+
+.btn-begin:active {
+    transform: translateY(-1px) scale(1.01);
+}
+
+.intro-hint {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    font-style: italic;
+    font-family: var(--font-heading);
+    opacity: 0.8;
+    animation: introFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+}
+
+@media (max-width: 480px) {
+    .intro-title {
+        font-size: 2.1rem;
+    }
+    .intro-headphones {
+        font-size: 4.2rem;
+    }
+    .intro-icon-wrapper {
+        width: 130px;
+        height: 130px;
+    }
+}

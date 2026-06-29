@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenade — For You</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient floating hearts/stars container -->
+    <div class="ambient-particles" id="particles"></div>
+    <div class="ambient-glow"></div>
+
+    <!-- Persistent Header & Navigation (Hidden initially, shown after entry) -->
+    <header class="navbar" id="navbar">
+        <div class="logo">Serenade</div>
+        <nav class="nav-links">
+            <button class="nav-btn" data-page="sanctuary"><i class="fa-solid fa-house-heart"></i> <span>Sanctuary</span></button>
+            <button class="nav-btn" data-page="poem"><i class="fa-solid fa-feather-pointed"></i> <span>For You</span></button>
+            <button class="nav-btn" data-page="letters"><i class="fa-solid fa-envelope-open-text"></i> <span>My Letter</span></button>
+            <button class="nav-btn" data-page="future"><i class="fa-solid fa-sparkles"></i> <span>Dream Jar</span></button>
+        </nav>
+    </header>
+
+    <!-- Main dynamic content container -->
+    <main id="app-view">
+        <!-- Content will be injected dynamically by script.js -->
+    </main>
+
+    <!-- Persistent Music Player Widget -->
+    <div class="music-player" id="music-player">
+        <audio id="bg-audio" loop>
+            <source src="Parth%20song.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+        
+        <div class="player-disk" id="player-disk">
+            <div class="disk-center"></div>
+            <i class="fa-solid fa-music music-note-icon"></i>
+        </div>
+
+        <div class="player-controls">
+            <span class="track-title">Serenade Melody</span>
+            <div class="control-row">
+                <button class="player-btn" id="play-pause-btn" aria-label="Play/Pause">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+                <div class="visualizer" id="visualizer">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+                <div class="volume-container">
+                    <i class="fa-solid fa-volume-high" id="volume-icon"></i>
+                    <input type="range" id="volume-slider" min="0" max="100" value="50" class="volume-slider">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
