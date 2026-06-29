@@ -392,6 +392,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const beginBtn = document.getElementById('begin-journey-btn');
         if (beginBtn) {
             beginBtn.addEventListener('click', () => {
+                // Play music and fade in player
+                fadeInAudio();
+                musicPlayer.classList.add('visible');
+                
                 const screen = document.getElementById('intro-screen');
                 if (screen) {
                     screen.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
@@ -413,10 +417,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const enterBtn = document.getElementById('enter-btn');
         if (enterBtn) {
             enterBtn.addEventListener('click', () => {
-                // Play music and fade in player
-                fadeInAudio();
-                musicPlayer.classList.add('visible');
-                
                 // Show navbar
                 navbar.classList.add('visible');
                 
